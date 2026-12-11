@@ -13,49 +13,27 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import datetime
-from zoneinfo import ZoneInfo
-
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
 from google.genai import types
 
+from app.tools import filter_pscs_by_metadata, lookup_psc_code, search_pscs
+
 
 MODEL = "gemini-4-hydrogen"
 
+SYSTEM_INSTRUCTION = """You are a Federal Product & Service Codes (PSC) research assistant.
+Answer user questions accurately using ONLY the PSC catalog tools provided:
+- Use `lookup_psc_code` when the user asks about a specific PSC code (e.g., 1005, D302).
+- Use `search_pscs` for natural-language questions about products, services, inclusions, exclusions, or finding relevant PSC codes.
+- Use `filter_pscs_by_metadata` when filtering by NAICS code, spend category, or Object Class Code (OCC).
 
-def get_weather(query: str) -> str:
-    """Simulates a web search. Use it get information on weather.
-
-    Args:
-        query: A string containing the location to get weather information for.
-
-    Returns:
-        A string with the simulated weather information for the queried location.
-    """
-    if "sf" in query.lower() or "san francisco" in query.lower():
-        return "It's 60 degrees and foggy."
-    return "It's 90 degrees and sunny."
-
-
-def get_current_time(query: str) -> str:
-    """Simulates getting the current time for a city.
-
-    Args:
-        city: The name of the city to get the current time for.
-
-    Returns:
-        A string with the current time information.
-    """
-    if "sf" in query.lower() or "san francisco" in query.lower():
-        tz_identifier = "America/Los_Angeles"
-    else:
-        return f"Sorry, I don't have timezone information for query: {query}."
-
-    tz = ZoneInfo(tz_identifier)
-    now = datetime.datetime.now(tz)
-    return f"The current time for query {query} is {now.strftime('%Y-%m-%d %H:%M:%S %Z%z')}"
+Rules:
+1. Always ground answers in tool outputs and cite the PSC code(s) and relevant fields (short/long name, includes, excludes, spend category, NAICS, OCC).
+2. Never fabricate PSC codes, NAICS mappings, or definitions. If a tool returns `not_found` or `no_match`, clearly tell the user that no matching PSC record exists in the catalog.
+3. If a tool returns `status: "error"` (such as `embedding_unavailable` or `index_missing`), explicitly report the failure reason to the user instead of guessing.
+"""
 
 
 root_agent = Agent(
@@ -68,8 +46,8 @@ root_agent = Agent(
         model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
-    instruction="You are a helpful AI assistant designed to provide accurate and useful information.",
-    tools=[get_weather, get_current_time],
+    instruction=SYSTEM_INSTRUCTION,
+    tools=[search_pscs, lookup_psc_code, filter_pscs_by_metadata],
 )
 
 app = App(

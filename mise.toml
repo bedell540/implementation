@@ -1,0 +1,54 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_EMBED_MODEL = "nomic-embed-text"
+PSC_INDEX_DIR = "data/psc_index"
+
+[tasks.install]
+description = "Install locked Python dependencies with uv"
+run = "uv sync --group dev --extra lint"
+
+[tasks.ollama-pull]
+description = "Ensure the Ollama embedding model is pulled locally"
+run = """
+if ! command -v ollama >/dev/null 2>&1; then
+  echo "Error: ollama is not installed. Install from https://ollama.com" >&2
+  exit 1
+fi
+ollama pull "${OLLAMA_EMBED_MODEL:-nomic-embed-text}"
+"""
+
+[tasks.index]
+description = "Build (or rebuild) the PSC vector index from data/pscs.json via Ollama"
+run = "uv run python -m app.rag.store"
+
+[tasks.setup]
+description = "Full reproducible setup: install deps, pull Ollama embed model, build PSC index"
+depends = ["install", "ollama-pull", "index"]
+
+[tasks.test]
+description = "Run unit, integration (mocked LLM), and contract tests"
+run = "uv run pytest tests --ignore=tests/eval"
+
+[tasks.test-unit]
+description = "Run unit tests only"
+run = "uv run pytest tests/unit"
+
+[tasks.test-integration]
+description = "Run integration tests only"
+run = "uv run pytest tests/integration"
+
+[tasks.lint]
+description = "Run ruff linter"
+run = "uv run --extra lint ruff check ."
+
+[tasks.eval]
+description = "Run ADK evaluation suite"
+run = "agents-cli eval run"
+
+[tasks.run]
+description = "Run a single prompt against the local ADK agent"
+run = 'agents-cli run "$@"'

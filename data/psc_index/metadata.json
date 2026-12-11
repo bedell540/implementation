@@ -1,0 +1,7 @@
+{
+  "provider": "ollama",
+  "model": "nomic-embed-text",
+  "dimensions": 768,
+  "num_chunks": 2344,
+  "source_path": "data/pscs.json"
+}

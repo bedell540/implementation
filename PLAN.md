@@ -1,5 +1,24 @@
 # Implementation Plan
 
+## Core RAG Pipeline (`app/rag/` + `app/tools.py`)
+
+### Goal
+Answer questions over the Federal Product & Service Codes catalog (`data/pscs.json`, 2,344 records) using a composable, modular RAG pipeline backed by **batched Ollama embeddings** (`nomic-embed-text` via `/api/embed`, or hard error if unavailable) and structured + semantic retrieval.
+
+### Composable Module Architecture
+- **`app/rag/models.py`** — Pydantic schemas (`PscRecord`, `DocumentChunk`, `IndexMetadata`, `SearchResult`, `OllamaEmbedRequest`, `OllamaEmbedResponse`).
+- **`app/rag/ingest.py`** — Load, validate, and normalize `data/pscs.json` into `DocumentChunk`s (1 PSC record → 1 rich searchable text chunk + structured metadata).
+- **`app/rag/embed.py`** — `Embedder` protocol + `OllamaEmbedder` (`POST /api/embed`, `nomic-embed-text`) with configurable batching (`batch_size`), exponential backoff + jitter on retryable transport/HTTP errors, and hard `EmbeddingError` failure when Ollama is unreachable or returns a non-retryable error.
+- **`app/rag/store.py`** — Persist and load the local vector index (binary float32 vectors + JSON chunks/metadata tagged with `{provider, model, dimensions}` so mismatched embedding spaces raise an explicit error).
+- **`app/rag/retrieve.py`** — Composable retrieval operations (`semantic_search`, `lookup_psc`, `filter_pscs` by NAICS/spend category) over the loaded index + records.
+- **`app/tools.py`** — ADK tool functions wrapping `app/rag/retrieve.py`, returning structured dicts (with bad input, missing data, and no-match handled as model-explainable results rather than uncaught exceptions).
+
+### Verification Plan
+1. Build the persisted index from `data/pscs.json` using batched Ollama embeddings and verify 2,344 chunks × 768 dimensions are indexed cleanly.
+2. Smoke-test semantic search, exact PSC lookup, and NAICS/category filtering via `app/rag/retrieve.py` and `agents-cli run`.
+
+---
+
 ## Context Management & Token Instrumentation
 
 ### Goal
