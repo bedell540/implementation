@@ -1,6 +1,18 @@
 # Implementation Plan
 
-## Core RAG Pipeline (`app/rag/` + `app/tools.py`)
+## Checklist
+- [x] **1. Core RAG Pipeline (`app/rag/` + `app/tools.py`)**
+- [x] **2. Context Management & Token Instrumentation**
+- [x] **3. Model Call Retry & Error Handling**
+- [x] **4. Fallback Path: Graceful Degradation to Explicit Failure Signal**
+- [x] **5. Test Suite: Unit, Integration (Mocked Model), and Contract Tests**
+- [ ] **6. Evaluation Dataset & ADK Eval Run**
+- [ ] **7. CI Pipeline (`cloudbuild.yaml`) & Fast Eval Gate**
+- [ ] **8. Documentation (`README.md`)**
+
+---
+
+## 1. Core RAG Pipeline (`app/rag/` + `app/tools.py`) — Done
 
 ### Goal
 Answer questions over the Federal Product & Service Codes catalog (`data/pscs.json`, 2,344 records) using a composable, modular RAG pipeline backed by **batched Ollama embeddings** (`nomic-embed-text` via `/api/embed`, or hard error if unavailable) and structured + semantic retrieval.
@@ -19,7 +31,7 @@ Answer questions over the Federal Product & Service Codes catalog (`data/pscs.js
 
 ---
 
-## Context Management & Token Instrumentation
+## 2. Context Management & Token Instrumentation — Done
 
 ### Goal
 Ensure the agent tracks token usage across conversation history and actively manages context growth via summarization once prompt tokens exceed a configured threshold.
@@ -48,7 +60,7 @@ Configure `EventsCompactionConfig` on `App` in `app/agent.py` using the token-th
 
 ---
 
-## Model Call Retry & Error Handling
+## 3. Model Call Retry & Error Handling — Done
 
 ### Goal
 Ensure every model call uses retry logic with exponential backoff and jitter, and that retryable vs. non-retryable errors are classified and handled separately.
@@ -89,7 +101,7 @@ Ensure every model call uses retry logic with exponential backoff and jitter, an
 
 ---
 
-## Fallback Path: Graceful Degradation to Explicit Failure Signal
+## 4. Fallback Path: Graceful Degradation to Explicit Failure Signal — Done
 
 ### Goal
 Implement and test a fallback path that degrades gracefully to an explicit, structured failure signal rather than crashing or returning silent/hallucinated output when a model call fails.
@@ -110,7 +122,7 @@ Extend the `App`-level error-handling plugin with `on_model_error_callback(*, ca
 
 ---
 
-## Evaluation Dataset & ADK Eval Run
+## 6. Evaluation Dataset & ADK Eval Run — Pending
 
 ### Goal
 Build an evaluation dataset of **at least 15 cases** covering happy path, edge cases, and at least two known failure modes, and capture the ADK eval run output.
@@ -135,7 +147,7 @@ Build on the existing eval scaffolding in `tests/eval/` (`tests/eval/datasets/`,
 
 ---
 
-## Test Suite: Unit, Integration (Mocked Model), and Contract Tests
+## 5. Test Suite: Unit, Integration (Mocked Model), and Contract Tests — Done
 
 ### Goal
 Maintain a fast, deterministic pytest suite covering:
@@ -168,7 +180,7 @@ Maintain a fast, deterministic pytest suite covering:
 
 ---
 
-## CI Pipeline (`cloudbuild.yaml`)
+## 7a. CI Pipeline (`cloudbuild.yaml`) — Pending
 
 ### Goal
 Add a `cloudbuild.yaml` pipeline that runs the full unit, integration (mocked-LLM), and contract test suite without live model calls and fails the build on any test failure.
@@ -186,7 +198,7 @@ Create `cloudbuild.yaml` at the repository root with steps using a Python + `uv`
 
 ---
 
-## CI Eval Gate (Fast Eval Subset)
+## 7b. CI Eval Gate (Fast Eval Subset) — Pending
 
 ### Goal
 Wire a curated fast eval subset (**10–15 cases**) into `cloudbuild.yaml` with a documented, enforced pass threshold so quality regressions fail the pipeline.
@@ -209,7 +221,7 @@ Wire a curated fast eval subset (**10–15 cases**) into `cloudbuild.yaml` with 
 
 ---
 
-## Documentation (`README.md`)
+## 8. Documentation (`README.md`) — Pending
 
 ### Goal
 Update `README.md` so another engineer or reviewer can understand the system's architecture, resilience, context management, eval design, and CI gates without reading every source file.
