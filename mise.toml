@@ -30,16 +30,20 @@ description = "Full reproducible setup: install deps, pull Ollama embed model, b
 depends = ["install", "ollama-pull", "index"]
 
 [tasks.test]
-description = "Run unit, integration (mocked LLM), and contract tests"
-run = "uv run pytest tests --ignore=tests/eval"
+description = "Run unit, mocked-LLM integration, and contract tests (no live LLM calls)"
+run = "uv run pytest tests/unit tests/integration/test_agent_mocked.py tests/contract"
 
 [tasks.test-unit]
 description = "Run unit tests only"
 run = "uv run pytest tests/unit"
 
 [tasks.test-integration]
-description = "Run integration tests only"
-run = "uv run pytest tests/integration"
+description = "Run mocked-LLM integration tests only"
+run = "uv run pytest tests/integration/test_agent_mocked.py"
+
+[tasks.test-contract]
+description = "Run external API contract tests only"
+run = "uv run pytest tests/contract"
 
 [tasks.lint]
 description = "Run ruff linter"
