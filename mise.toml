@@ -49,6 +49,6 @@ run = "uv run --extra lint ruff check ."
 description = "Run ADK evaluation suite"
 run = "agents-cli eval run"
 
-[tasks.run]
-description = "Run a single prompt against the local ADK agent"
+[tasks.ask]
+description = "Ask the local ADK agent a single prompt"
 run = 'agents-cli run "$@"'
