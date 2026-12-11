@@ -6,7 +6,7 @@
 - [x] **3. Model Call Retry & Error Handling**
 - [x] **4. Fallback Path: Graceful Degradation to Explicit Failure Signal**
 - [x] **5. Test Suite: Unit, Integration (Mocked Model), and Contract Tests**
-- [ ] **6. Evaluation Dataset & ADK Eval Run**
+- [x] **6. Evaluation Dataset & ADK Eval Run**
 - [ ] **7. CI Pipeline (`cloudbuild.yaml`) & Fast Eval Gate**
 - [ ] **8. Documentation (`README.md`)**
 
@@ -122,7 +122,7 @@ Extend the `App`-level error-handling plugin with `on_model_error_callback(*, ca
 
 ---
 
-## 6. Evaluation Dataset & ADK Eval Run — Pending
+## 6. Evaluation Dataset & ADK Eval Run — Done
 
 ### Goal
 Build an evaluation dataset of **at least 15 cases** covering happy path, edge cases, and at least two known failure modes, and capture the ADK eval run output.

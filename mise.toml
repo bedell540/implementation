@@ -50,8 +50,12 @@ description = "Run ruff linter"
 run = "uv run --extra lint ruff check ."
 
 [tasks.eval]
-description = "Run ADK evaluation suite"
+description = "Run full ADK evaluation suite (18 cases)"
 run = "agents-cli eval run"
+
+[tasks.eval-fast]
+description = "Run fast CI ADK evaluation subset (12 cases)"
+run = "agents-cli eval run --dataset tests/eval/datasets/fast-ci-dataset.json"
 
 [tasks.ask]
 description = "Ask the local ADK agent a single prompt"

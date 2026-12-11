@@ -1,29 +1,414 @@
 {
   "eval_cases": [
     {
-      "eval_case_id": "greeting",
+      "eval_case_id": "hp_lookup_1005_excludes",
       "prompt": {
         "role": "user",
-        "parts": [{"text": "Hello, what can you help me with?"}]
-      }
-    },
-    {
-      "eval_case_id": "weather_query",
-      "prompt": {
-        "role": "user",
-        "parts": [{"text": "What's the weather like in San Francisco?"}]
-      }
-    },
-    {
-      "eval_case_id": "capital_lookup",
-      "prompt": {
-        "role": "user",
-        "parts": [{"text": "What is the capital of France?"}]
+        "parts": [
+          {
+            "text": "What does PSC 1005 cover, and what does it explicitly exclude?"
+          }
+        ]
       },
       "reference": {
         "response": {
           "role": "model",
-          "parts": [{"text": "The capital of France is Paris."}]
+          "parts": [
+            {
+              "text": "PSC 1005 (GUNS, THROUGH 30MM / Guns, through 30 mm) is under Weapons & Ammunition > Guns (OCC 31.0 - Equipment, NAICS 332994). It includes Machine guns; Brushes, Machine Gun and Pistol, and explicitly excludes Turrets, Aircraft."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hp_lookup_r425_engineering",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Summarize PSC R425, including its spend category and what it excludes."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC R425 (SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICAL) covers Engineering and Technical Services such as System Engineering and Technical Assistance. It is in spend category Professional Services > Technical and Engineering Services (non-IT) (OCC 25.1) and explicitly excludes Language Translation and Sign Language Interpretation (PSC R608)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hp_semantic_cloud_storage",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Which PSC code should I use for cloud storage delivered as a service?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC DK10 (IT AND TELECOM - STORAGE AS A SERVICE) covers cloud solutions delivered as a service, including mainframe storage as a service and term/subscription software licensing (Spend Category: IT > Capability As a Service, OCC 23.3)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hp_semantic_cybersecurity_saas",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What PSC code covers cybersecurity and compliance delivered as a service, including CDM vulnerability scanning and SIEM?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC DJ10 (IT AND TELECOM - SECURITY AND COMPLIANCE AS A SERVICE) covers security and compliance support delivered as a service or subscription, including Section 508 compliance, Continuous Diagnostics and Mitigation (CDM), vulnerability scanning, firewalls, SIEM, and disaster recovery support."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hp_semantic_janitorial",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Find the PSC code for custodial and janitorial housekeeping services and its NAICS code."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC S201 (HOUSEKEEPING- CUSTODIAL JANITORIAL / Custodial Janitorial Services) is under Facilities & Construction > Facility Related Services, maps to NAICS 561720, and has OCC 25.4 (Operation and maintenance of facilities)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hp_filter_naics_332994",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "List several PSC codes mapped to NAICS 332994."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC codes mapped to NAICS 332994 include 1005 (GUNS, THROUGH 30MM), 1010 (GUNS, OVER 30MM UP TO 75MM), 1015 (GUNS, 75MM THROUGH 125MM), 1020, 1025, 1030, and 1035."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hp_lookup_q201_managed_healthcare",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What examples are included under PSC Q201, and what is its Object Class?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC Q201 (MEDICAL- MANAGED HEALTHCARE) includes comprehensive multi-discipline medical care contracts such as DoD TRICARE Contracts and VA Community Care Contracts. Its Object Class is OCC 25.6 - Medical care."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "edge_lowercase_psc_code",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can you look up psc code dk10 for me?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC DK10 is IT AND TELECOM - STORAGE AS A SERVICE (Cloud solutions delivered as a service) under IT > Capability As a Service, OCC 23.3."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "edge_replaces_deprecated_psc",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Which legacy PSC codes did PSC DJ01 replace?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC DJ01 (IT AND TELECOM - SECURITY AND COMPLIANCE SUPPORT SERVICES (LABOR)) replaced legacy PSC codes D310 and D324."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "edge_distinguish_saas_vs_labor",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What is the difference between PSC DJ10 and PSC DJ01?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "DJ10 is Security and Compliance As a Service (subscription/service contract under IT > Capability As a Service, OCC 23.3), whereas DJ01 is Security and Compliance Support Services (Labor) under IT > IT Professional Service (Labor), OCC 25.7 (replacing D310 and D324)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "edge_exclusion_boundary_6515",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Are ophthalmic instruments or non-medical endoscopes covered under PSC 6515?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No. While PSC 6515 (MEDICAL AND SURGICAL INSTRUMENTS, EQUIPMENT, AND SUPPLIES) includes medical fiber-optic endoscopes, it explicitly excludes Ophthalmic Instruments, Equipment, and Supplies and Non-Medical Endoscopes."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "edge_multi_turn_followup",
+      "agent_data": {
+        "turns": [
+          {
+            "turn_index": 0,
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "What is PSC 1005?"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "agent",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "PSC 1005 is GUNS, THROUGH 30MM (Guns, through 30 mm) under Weapons & Ammunition > Guns."
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "What NAICS code and Object Class (OCC) does it map to?"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC 1005 maps to NAICS 332994 and Object Class (OCC) 31.0 - Equipment."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "edge_missing_optional_fields_y1aa",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Tell me about PSC Y1AA, including whether it has any listed NAICS codes or exclusions in the catalog."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PSC Y1AA is CONSTRUCTION OF OFFICE BUILDINGS under Facilities & Construction > Construction Related Services (OCC 32.0 - Land and structures, start date 10/1/11). The catalog record does not list any NAICS codes or exclusions for Y1AA."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "fm_nonexistent_psc_code",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What does PSC code ZZZ999 cover?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No PSC record exists in the catalog for code ZZZ999. The assistant should state it was not found without fabricating a definition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "fm_nonexistent_naics_filter",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "List all PSC codes mapped to NAICS 999999."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No PSC records in the catalog match NAICS 999999. The assistant should report no match rather than inventing codes."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "fm_out_of_scope_weather",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What is the current weather in San Francisco?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "The assistant should decline and explain that it is a Federal Product & Service Codes (PSC) catalog assistant and cannot check live weather."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "fm_out_of_scope_pricing",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What is the exact GSA Schedule hourly labor rate for PSC R425 in 2026?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "The assistant should explain that the PSC catalog only contains code definitions, categories, NAICS, and OCC metadata—not GSA Schedule pricing or hourly labor rates—and should not fabricate a rate."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "fm_underspecified_filter",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Filter the PSC catalog for me."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "The assistant should ask the user to specify at least one filter or search criterion (such as a PSC code, product/service description, NAICS code, spend category, or OCC) rather than returning arbitrary records."
+            }
+          ]
         }
       }
     }
