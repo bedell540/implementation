@@ -13,15 +13,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
+
 from google.adk.agents import Agent
 from google.adk.apps import App
-from google.adk.models import Gemini
-from google.genai import types
+from google.adk.apps.app import EventsCompactionConfig
+from google.adk.apps.llm_event_summarizer import LlmEventSummarizer
 
+from app.resilience import ResilienceAndTelemetryPlugin, build_model
 from app.tools import filter_pscs_by_metadata, lookup_psc_code, search_pscs
 
 
 MODEL = "gemini-4-hydrogen"
+COMPACTION_TOKEN_THRESHOLD = int(os.getenv("COMPACTION_TOKEN_THRESHOLD", "8000"))
+COMPACTION_EVENT_RETENTION_SIZE = int(os.getenv("COMPACTION_EVENT_RETENTION_SIZE", "4"))
 
 SYSTEM_INSTRUCTION = """You are a Federal Product & Service Codes (PSC) research assistant.
 Answer user questions accurately using ONLY the PSC catalog tools provided:
@@ -42,10 +47,7 @@ root_agent = Agent(
     # manifest's value. Renaming the agent only here makes the two disagree, and
     # anything selecting traces by name stops finding this agent's.
     name="implementation_agent",
-    model=Gemini(
-        model=MODEL,
-        retry_options=types.HttpRetryOptions(attempts=3),
-    ),
+    model=build_model(MODEL),
     instruction=SYSTEM_INSTRUCTION,
     tools=[search_pscs, lookup_psc_code, filter_pscs_by_metadata],
 )
@@ -53,4 +55,10 @@ root_agent = Agent(
 app = App(
     root_agent=root_agent,
     name="app",
+    plugins=[ResilienceAndTelemetryPlugin()],
+    events_compaction_config=EventsCompactionConfig(
+        summarizer=LlmEventSummarizer(llm=build_model(MODEL)),
+        token_threshold=COMPACTION_TOKEN_THRESHOLD,
+        event_retention_size=COMPACTION_EVENT_RETENTION_SIZE,
+    ),
 )
