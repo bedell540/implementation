@@ -52,3 +52,7 @@ run = "agents-cli eval run"
 [tasks.ask]
 description = "Ask the local ADK agent a single prompt"
 run = 'agents-cli run "$@"'
+
+[tasks.playground]
+description = "Start the local ADK agent playground"
+run = 'agents-cli playground "$@"'
