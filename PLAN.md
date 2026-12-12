@@ -7,8 +7,8 @@
 - [x] **4. Fallback Path: Graceful Degradation to Explicit Failure Signal**
 - [x] **5. Test Suite: Unit, Integration (Mocked Model), and Contract Tests**
 - [x] **6. Evaluation Dataset & ADK Eval Run**
-- [ ] **7. CI Pipeline (`cloudbuild.yaml`) & Fast Eval Gate**
-- [ ] **8. Documentation (`README.md`)**
+- [x] **7. CI Pipeline (`cloudbuild.yaml`) & Fast Eval Gate**
+- [x] **8. Documentation (`README.md`)**
 
 ---
 
@@ -180,7 +180,7 @@ Maintain a fast, deterministic pytest suite covering:
 
 ---
 
-## 7a. CI Pipeline (`cloudbuild.yaml`) — Pending
+## 7a. CI Pipeline (`cloudbuild.yaml`) — Done
 
 ### Goal
 Add a `cloudbuild.yaml` pipeline that runs the full unit, integration (mocked-LLM), and contract test suite without live model calls and fails the build on any test failure.
@@ -198,7 +198,7 @@ Create `cloudbuild.yaml` at the repository root with steps using a Python + `uv`
 
 ---
 
-## 7b. CI Eval Gate (Fast Eval Subset) — Pending
+## 7b. CI Eval Gate (Fast Eval Subset) — Done
 
 ### Goal
 Wire a curated fast eval subset (**10–15 cases**) into `cloudbuild.yaml` with a documented, enforced pass threshold so quality regressions fail the pipeline.
@@ -221,7 +221,7 @@ Wire a curated fast eval subset (**10–15 cases**) into `cloudbuild.yaml` with 
 
 ---
 
-## 8. Documentation (`README.md`) — Pending
+## 8. Documentation (`README.md`) — Done
 
 ### Goal
 Update `README.md` so another engineer or reviewer can understand the system's architecture, resilience, context management, eval design, and CI gates without reading every source file.
